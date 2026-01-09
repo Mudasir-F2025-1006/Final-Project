@@ -1,0 +1,263 @@
+#include <iostream>
+#include <vector>
+#include <fstream>
+#include <string>
+using namespace std;
+
+ //=============================================================================================//
+struct AttendanceStudent {
+    int id;
+    string name;
+    bool present;
+};
+
+vector<AttendanceStudent> attendanceStudents;
+
+void loadAttendanceFromFile() {
+    ifstream file("attendance.txt");
+    AttendanceStudent s;
+    while (file >> s.id >> s.name >> s.present) {
+        attendanceStudents.push_back(s);
+    }
+    file.close();
+}
+
+void saveAttendanceToFile() {
+    ofstream file("attendance.txt");
+    for (int i = 0; i < attendanceStudents.size(); i++) {
+        file << attendanceStudents[i].id << " "
+             << attendanceStudents[i].name << " "
+             << attendanceStudents[i].present << endl;
+    }
+    file.close();
+}
+
+void addAttendanceStudent() {
+    AttendanceStudent s;
+    cout << "Enter Student ID:" << endl;
+    cin >> s.id;
+    cout << "Enter Student Name:" << endl;
+    cin >> s.name;
+    s.present = false;
+    attendanceStudents.push_back(s);
+    cout<<"====Attendance Added Successfully!===="<<endl;
+}
+
+void markAttendance() {
+    int id;
+    cout << "Enter Student ID:" << endl;
+    cin >> id;
+
+    for (int i = 0; i < attendanceStudents.size(); i++) {
+        if (attendanceStudents[i].id == id) {
+            attendanceStudents[i].present = true;
+            cout << "===Marked Present===" << endl;
+            return;
+        }
+    }
+    cout << "===Student not found===" << endl;
+}
+
+void showAttendance() {
+    cout << "ID Name Status" << endl;
+    for (int i = 0; i < attendanceStudents.size(); i++) {
+        cout << attendanceStudents[i].id << " "
+             << attendanceStudents[i].name << " "
+             << (attendanceStudents[i].present ? "Present" : "Absent") << endl;
+    }
+}
+
+//=========================================================================================//
+
+struct Book {
+    int id;
+    string title;
+    string author;
+};
+
+vector<Book> books;
+
+void loadLibraryFromFile() {
+    ifstream file("library.txt");
+    Book b;
+    while (file >> b.id >> b.title >> b.author) {
+        books.push_back(b);
+    }
+    file.close();
+}
+
+void saveLibraryToFile() {
+    ofstream file("library.txt");
+    for (int i = 0; i < books.size(); i++) {
+        file << books[i].id << " "
+             << books[i].title << " "
+             << books[i].author << endl;
+    }
+    file.close();
+}
+
+void addBook() {
+    Book b;
+    cout << "Enter Book ID:" << endl;
+    cin >> b.id;
+    cout << "Enter Book Title:" << endl;
+    cin >> b.title;
+    cout << "Enter Book Author:" << endl;
+    cin >> b.author;
+    books.push_back(b);
+    cout<<"Book Added Successfully!"<<endl;
+}
+
+void showBooks() {
+    for (int i = 0; i < books.size(); i++) {
+        cout <<"Book id: "<< books[i].id <<endl;
+             cout <<"Book Title: "<< books[i].title <<endl;
+             cout <<"Book Author: "<< books[i].author << endl;
+    }
+}
+
+/* =============================================================================== */
+
+struct GradeStudent {
+    int id;
+    string name;
+    int marks;
+    char grade;
+};
+
+vector<GradeStudent> gradeStudents;
+
+char calculateGrade(int marks) {
+    if (marks >= 80) return 'A';
+    else if (marks >= 70) return 'B';
+    else if (marks >= 60) return 'C';
+    else if (marks >= 50) return 'D';
+    else return 'F';
+}
+
+/* ========================================================================== */
+
+int main() {
+
+    loadAttendanceFromFile();
+    loadLibraryFromFile();
+
+    int mainChoice;
+
+    do {
+        cout << endl;
+        cout << "===== MAIN MENU =====" << endl;
+        cout << "1. Attendance System" << endl;
+        cout << "2. Library System" << endl;
+        cout << "3. Grading System" << endl;
+        cout << "4. Exit" << endl;
+        cout<<"====================="<<endl;
+        cout<<"Enter your choice:";
+        
+        cin >> mainChoice;
+       if (mainChoice != 1 && mainChoice != 2 && mainChoice != 3 && mainChoice != 4) {
+    cout << "=====Enter Valid Choice=====" << endl;
+}
+
+        switch (mainChoice) {
+
+        case 1: {
+            int ch;
+            do {
+                cout<<"=================="<<endl;
+                 cout << " Attendance System" << endl;
+                 cout<<endl;
+                cout << "1. Add Student" << endl;
+                cout << "2. Mark Attendance" << endl;
+                cout << "3. Show Attendance" << endl;
+                cout << "4. Back" << endl;
+                cout<<"Enter your choice:";
+                cin >> ch;
+                 if (ch != 1 && ch != 2 && ch != 3 && ch!= 4) {
+    cout << "=====Enter Valid Choice=====" << endl;
+                 }
+
+                if (ch == 1) addAttendanceStudent();
+                else if (ch == 2) markAttendance();
+                else if (ch == 3) showAttendance();
+
+            } while (ch != 4);
+
+            saveAttendanceToFile();
+            break;
+        }
+
+        case 2: {
+            int ch;
+            do {
+                cout<<"=================="<<endl;
+                cout << " Library System" << endl;
+                cout << "1. Add Book" << endl;
+                cout << "2. Show Books" << endl;
+                cout << "3. Back" << endl;
+                cout<<"Enter your choice:";
+                cin >> ch;
+                if (ch != 1 && ch != 2 && ch != 3 ) {
+    cout << "=====Enter Valid Choice=====" << endl;
+                 }
+
+                if (ch == 1) addBook();
+                else if (ch == 2) showBooks();
+
+            } while (ch != 3);
+
+            saveLibraryToFile();
+            break;
+        }
+
+        case 3: {
+            int ch;
+            do {
+                 cout<<"=================="<<endl;
+                 cout << " Grading System" << endl;
+                cout << "1. Add Student Grade" << endl;
+                cout << "2. Show Grades" << endl;
+                cout << "3. Back" << endl;
+                cout<<"Enter your choice:";
+                cin >> ch;
+                 if (ch != 1 && ch != 2 && ch != 3 ) {
+    cout << "=====Enter Valid Choice=====" << endl;
+                 }
+
+                if (ch == 1) {
+                    GradeStudent s;
+                    cout<<"Enter ID: ";
+                    cin>>s.id;
+                     cout<<"Enter Name: ";
+                     cin>>s.name;
+                      cout<<"Enter Marks: ";
+                      cin>>s.marks;
+                    
+                    s.grade = calculateGrade(s.marks);
+                    gradeStudents.push_back(s);
+                    cout<<"===Grade Added successfully!==="<<endl;
+                }
+                else if (ch == 2) {
+                    for (int i = 0; i < gradeStudents.size(); i++) {
+                         
+                        cout << gradeStudents[i].id << " "
+                             << gradeStudents[i].name << " "
+                             << gradeStudents[i].marks << " "
+                             << gradeStudents[i].grade << endl;
+                    }
+                }
+
+            } while (ch != 3);
+            break;
+        }
+
+        case 4:
+            cout << "===Exiting Program===" << endl;
+            break;
+        }
+
+    } while (mainChoice != 4);
+
+    return 0;
+}
+
